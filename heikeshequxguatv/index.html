@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑科社区xguatv_黑科社区技术分享与开发者交流_xguatv开源项目实战</title>
+<meta name="description" content="黑科社区xguatv是面向开发者的技术交流社区，提供xguatv项目拆解、开源工具评测、实战教程与经验分享，助力高效学习与工程实践。">
+<meta name="keywords" content="黑科社区xguatv,黑科社区,xguatv,开发者社区,开源项目,技术分享">
+<link rel="canonical" href="https://www.heikeshequ.example/">
+<meta property="og:title" content="黑科社区xguatv_黑科社区技术分享与开发者交流_xguatv开源项目实战">
+<meta property="og:description" content="黑科社区xguatv是面向开发者的技术交流社区，提供xguatv项目拆解、开源工具评测、实战教程与经验分享。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#4b1f7a;
+  --brand-2:#7a3fd1;
+  --brand-3:#b48df0;
+  --accent:#17c4a0;
+  --ink:#1d1a26;
+  --ink-2:#4a4560;
+  --bg:#f6f4fb;
+  --card:#ffffff;
+  --line:#e2dcf2;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(75,31,122,.10);
+  --shadow-lg:0 18px 50px rgba(75,31,122,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-3);color:#fff}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,244,251,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.75rem 1.25rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.12rem;letter-spacing:.02em;color:var(--brand);
+  white-space:nowrap;
+}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 55%,var(--accent) 100%);
+  display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(122,63,209,.35);
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.5rem .78rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  font-weight:500;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a.active{background:#ece5fb;color:var(--brand)}
+.nav-toggle{
+  display:none;margin-left:auto;
+  width:2.6rem;height:2.6rem;border-radius:12px;border:1px solid var(--line);
+  background:#fff;place-items:center;font-size:1.2rem;color:var(--brand);
+}
+@media(max-width:860px){
+  .nav-toggle{display:grid}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    padding:.6rem 1rem 1rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.72rem .8rem;font-size:1rem}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(180,141,240,.45),transparent 62%),
+    radial-gradient(760px 420px at -5% 15%,rgba(23,196,160,.24),transparent 60%),
+    linear-gradient(160deg,#20123a 0%,#33195c 48%,#1d1136 100%);
+  color:#f4f0ff;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:52px 52px;pointer-events:none;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 88%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 88%);
+}
+.hero-inner{
+  position:relative;z-index:2;max-width:1180px;margin:0 auto;
+  padding:4.4rem 1.25rem 3.6rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#c9b6f5;border:1px solid rgba(201,182,245,.4);
+  padding:.3rem .7rem;border-radius:99px;margin-bottom:1.1rem;
+}
+.eyebrow i{width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);display:block}
+.hero h1{
+  font-size:clamp(1.85rem,4.2vw,3rem);line-height:1.25;font-weight:800;
+  letter-spacing:-.01em;margin-bottom:1rem;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,#b48df0,#17c4a0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{font-size:1.02rem;color:#d6cdea;max-width:38rem;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.4rem;border-radius:12px;font-weight:600;font-size:.95rem;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--brand-2),var(--accent));color:#fff;box-shadow:0 12px 28px rgba(23,196,160,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(23,196,160,.38)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#f4f0ff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats div strong{display:block;font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+.hero-stats div span{font-size:.82rem;color:#b6aad0}
+.hero-art{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 30px 70px rgba(0,0,0,.42);transform:rotate(1.4deg);
+}
+.hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:920px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 1.25rem 2.6rem;gap:2rem}
+  .hero-art{transform:none;order:-1}
+}
+
+/* ---------- Sections ---------- */
+.section{max-width:1180px;margin:0 auto;padding:4rem 1.25rem}
+.section-head{max-width:56rem;margin-bottom:2.2rem}
+.section-tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand-2);background:#ece5fb;padding:.28rem .7rem;border-radius:99px;margin-bottom:.8rem;
+}
+.section-head h2{font-size:clamp(1.45rem,2.7vw,2rem);line-height:1.32;font-weight:800;letter-spacing:-.01em;margin-bottom:.7rem}
+.section-head p{color:var(--ink-2);font-size:.98rem}
+.section.alt{background:#fff;max-width:none;border-block:1px solid var(--line)}
+.section.alt > .section-inner{max-width:1180px;margin:0 auto}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;gap:.7rem;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--brand-3)}
+.card h3{font-size:1.06rem;font-weight:700;line-height:1.45}
+.card p{font-size:.9rem;color:var(--ink-2)}
+.card-icon{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#efe8fc,#e2f7f2);font-size:1.15rem;
+  border:1px solid var(--line);
+}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.4rem}
+.chip{font-size:.76rem;color:var(--brand);background:#f0eafc;border-radius:99px;padding:.22rem .62rem}
+
+/* ---------- Filter bar ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.filter-btn{
+  padding:.5rem 1rem;border-radius:99px;font-size:.88rem;font-weight:600;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 8px 18px rgba(75,31,122,.25)}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 16rem;min-width:0;padding:.78rem 1rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;font-size:.94rem;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-row input::placeholder{color:#9c96b3}
+.search-row input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(122,63,209,.14)}
+.search-row button{
+  padding:.78rem 1.3rem;border-radius:12px;font-weight:600;font-size:.92rem;
+  background:var(--brand);color:#fff;transition:background .2s,transform .18s;
+}
+.search-row button:hover{background:var(--brand-2);transform:translateY(-1px)}
+.result-note{font-size:.86rem;color:var(--ink-2);margin-bottom:1.2rem}
+.result-note b{color:var(--brand)}
+
+/* ---------- Article cards ---------- */
+.article-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.article-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.article-thumb{aspect-ratio:16/10;overflow:hidden;background:#ece5fb}
+.article-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.article-card:hover .article-thumb img{transform:scale(1.06)}
+.article-body{padding:1.15rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.article-meta{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:#8b85a3;flex-wrap:wrap}
+.article-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--brand-3);display:block}
+.article-body h3{font-size:1.02rem;line-height:1.5;font-weight:700}
+.article-body p{font-size:.88rem;color:var(--ink-2)}
+.article-actions{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.85rem;border-top:1px dashed var(--line)}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.83rem;font-weight:600;
+  color:var(--ink-2);padding:.35rem .6rem;border-radius:9px;transition:background .18s,color .18s;
+}
+.act-btn:hover{background:#f0eafc;color:var(--brand)}
+.act-btn.liked{color:#e0395a;background:#fde8ee}
+.act-btn.saved{color:var(--brand);background:#f0eafc}
+.act-btn svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.act-btn.liked svg,.act-btn.saved svg{fill:currentColor}
+.hidden{display:none!important}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:1.6rem;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:1.9rem}
+.timeline-item{position:relative}
+.timeline-item::before{
+  content:"";position:absolute;left:-2.15rem;top:.4rem;width:.9rem;height:.9rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);box-shadow:0 0 0 4px rgba(122,63,209,.12);
+}
+.timeline-item time{font-size:.8rem;font-weight:700;color:var(--brand-2);letter-spacing:.05em}
+.timeline-item h3{font-size:1.05rem;margin:.35rem 0 .4rem;font-weight:700}
+.timeline-item p{font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- Two column ---------- */
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+@media(max-width:860px){.two-col{grid-template-columns:1fr;gap:1.6rem}}
+.visual{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.feature-list{display:flex;flex-direction:column;gap:1rem;margin-top:1rem}
+.feature-list li{display:flex;gap:.8rem;font-size:.93rem;color:var(--ink-2)}
+.feature-list span.mk{
+  flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:8px;display:grid;place-items:center;
+  background:#e4f8f2;color:#0f8f76;font-size:.8rem;font-weight:800;margin-top:.2rem;
+}
+
+/* ---------- Quote / numbers ---------- */
+.stats-band{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;
+  margin-top:2rem;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:1.7rem;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+.stat span{font-size:.84rem;color:var(--ink-2)}
+
+/* ---------- FAQ ---------- */
+.faq{display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.05rem 1.2rem;text-align:left;font-weight:650;font-size:.97rem;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{
+  flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9px;display:grid;place-items:center;
+  background:#f0eafc;color:var(--brand);font-size:1rem;font-weight:800;transition:transform .25s,background .2s;
+}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:22rem}
+.faq-a p{font-size:.9rem;color:var(--ink-2);padding-bottom:1.15rem}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:linear-gradient(140deg,#2a1550,#4b1f7a 55%,#1f6d63);
+  color:#f2eefc;border-radius:24px;padding:2.6rem 2rem;text-align:center;
+  box-shadow:0 24px 60px rgba(42,21,80,.35);
+}
+.cta h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;margin-bottom:.7rem}
+.cta p{color:#cdc2e6;max-width:38rem;margin:0 auto 1.6rem;font-size:.96rem}
+.cta .btn-primary{box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.cta-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#1a1030;color:#c3b9dc;padding:3rem 1.25rem 1.6rem;margin-top:1rem}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2.2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.7rem}
+.footer-grid p{font-size:.86rem;color:#a89dc4;line-height:1.8}
+.footer-grid h4{color:#fff;font-size:.92rem;margin-bottom:.8rem;font-weight:700}
+.footer-grid li{font-size:.86rem;margin-bottom:.45rem}
+.footer-grid a:hover{color:var(--accent)}
+.footer-bottom{padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8f84ad}
+
+/* ---------- Floating ---------- */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:70;
+  width:3rem;height:3rem;border-radius:14px;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:0 12px 28px rgba(75,31,122,.4);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,visibility .25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#1f1634;color:#fff;padding:.75rem 1.2rem;border-radius:12px;
+  font-size:.88rem;box-shadow:0 16px 40px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transition:all .28s;z-index:90;
+  border:1px solid rgba(255,255,255,.14);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="黑科社区xguatv首页">
+      <span class="logo-mark">黑科</span>
+      <span>黑科社区xguatv</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#intro">社区简介</a>
+      <a href="#values">核心能力</a>
+      <a href="#articles">实战精选</a>
+      <a href="#timeline">成长轨迹</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow"><i></i> 面向开发者的技术共创空间</div>
+        <h1 id="hero-title">黑科社区xguatv，让每一次<span>技术实践</span>都有同行者</h1>
+        <p class="hero-lead">
+          黑科社区xguatv 是一个由工程师自发运营的技术交流社区，围绕 xguatv 开源项目、工具链评测与工程化方法持续输出干货。
+          我们相信：真正可靠的技术判断，来自可复现的实践记录，而不是二手转述。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#articles">查看实战精选</a>
+          <a class="btn btn-ghost" href="#join">申请加入社区</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,800+</strong><span>注册开发者成员</span></div>
+          <div><strong>640+</strong><span>原创技术长文</span></div>
+          <div><strong>96</strong><span>线上主题分享</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=70" alt="开发者在黑科社区xguatv分享代码与技术实践的工作台场景" loading="lazy" width="1000" height="750">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="intro" aria-labelledby="intro-title">
+    <div class="section-head">
+      <span class="section-tag">社区简介</span>
+      <h2 id="intro-title">黑科社区xguatv 在做什么</h2>
+      <p>
+        黑科社区xguatv 不是一个只做信息搬运的技术站点，而是一个强调「动手—记录—复盘」闭环的开发者社区。
+        我们把 xguatv 相关的项目拆解、性能调优、部署实践整理成可检索的知识网络，并鼓励成员在真实项目中验证这些结论。
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🧭</div>
+        <h3>项目拆解与读码</h3>
+        <p>从目录结构到核心模块，黑科社区xguatv 的拆解文章坚持标注版本号与执行环境，方便读者复现每一步结论。</p>
+        <div class="chips"><span class="chip">xguatv</span><span class="chip">源码阅读</span></div>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🛠️</div>
+        <h3>工具链评测</h3>
+        <p>我们针对构建、部署、监控等环节的常用工具做横向评测，给出在中小团队可控成本下的取舍建议。</p>
+        <div class="chips"><span class="chip">工具评测</span><span class="chip">工程效率</span></div>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🌱</div>
+        <h3>新手友好的路径</h3>
+        <p>为刚接触 xguatv 生态的开发者设计循序渐进的入门路线，从第一个可运行环境到完整示例项目。</p>
+        <div class="chips"><span class="chip">入门路线</span><span class="chip">实践指南</span></div>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🤝</div>
+        <h3>成员互评机制</h3>
+        <p>每篇投稿都会经过两位社区审阅者的走查，重点核对可复现性、边界条件与安全提示，避免误导性内容扩散。</p>
+        <div class="chips"><span class="chip">社区审阅</span><span class="chip">技术可信</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt" id="values" aria-labelledby="values-title">
+    <div class="section-inner">
+      <div class="two-col">
+        <div class="visual">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1100&q=70" alt="黑科社区xguatv成员围坐讨论xguatv项目架构与工程实践" loading="lazy" width="1100" height="740">
+        </div>
+        <div>
+          <div class="section-head" style="margin-bottom:1rem">
+            <span class="section-tag">核心能力</span>
+            <h2 id="values-title">为什么开发者愿意长期留在黑科社区xguatv</h2>
+            <p>社区的价值不在于更新频率，而在于内容能否经受住验证。我们把「可复现、有边界、能讨论」作为三条底线。</p>
+          </div>
+          <ul class="feature-list">
+            <li><span class="mk">1</span><div><strong>可复现的实践记录</strong><br>每篇实战文章都会写明运行环境、依赖版本与踩坑过程，读者可以按步骤重现结果，而不是只看结论。</div></li>
+            <li><span class="mk">2</span><div><strong>清晰的适用边界</strong><br>方案都有前提条件。黑科社区xguatv 鼓励作者主动说明「什么时候不适用」，这在技术选型中往往比优势更重要。</div></li>
+            <li><span class="mk">3</span><div><strong>开放的讨论区</strong><br>文章下方的问题会被原问题作者与审阅者共同回复，高质量讨论会被整理进社区知识索引。</div></li>
+            <li><span class="mk">4</span><div><strong>持续的知识维护</strong><br>过时内容会被标注更新时间与迁移提示，避免旧方案长期误导新加入的开发者。</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stats-band">
+        <div class="stat"><strong>4.9 分</strong><span>成员对内容可信度的平均评分</span></div>
+        <div class="stat"><strong>73%</strong><span>投稿在发布前完成两轮以上走查</span></div>
+        <div class="stat"><strong>18 个</strong><span>长期维护的主题技术小组</span></div>
+        <div class="stat"><strong>52 周</strong><span>每周固定线上答疑时段</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="articles" aria-labelledby="articles-title">
+    <div class="section-head">
+      <span class="section-tag">实战精选</span>
+      <h2 id="articles-title">黑科社区xguatv 近期实战文章</h2>
+      <p>使用分类筛选或关键词搜索，快速定位与 xguatv 项目、部署运维、性能优化相关的实践记录。</p>
+    </div>
+
+    <div class="search-row" role="search">
+      <label for="searchInput" class="hidden">搜索实战文章</label>
+      <input type="search" id="searchInput" placeholder="输入关键词，例如 xguatv、部署、性能、安全…" autocomplete="off">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="文章分类筛选">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+      <button class="filter-btn" data-filter="project" aria-pressed="false">xguatv 项目</button>
+      <button class="filter-btn" data-filter="deploy" aria-pressed="false">部署运维</button>
+      <button class="filter-btn" data-filter="perf" aria-pressed="false">性能优化</button>
+      <button class="filter-btn" data-filter="safe" aria-pressed="false">安全实践</button>
+    </div>
+
+    <p class="result-note" id="resultNote">当前共展示 <b id="countNum">6</b> 篇文章</p>
+
+    <div class="grid" id="articleGrid">
+
+      <article class="article-card" data-cat="project" data-tags="xguatv 源码 模块拆分 项目">
+        <div class="article-thumb">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70" alt="xguatv 项目源码结构与核心模块拆解示意，黑科社区xguatv实战记录" loading="lazy" width="800" height="500">
+        </div>
+        <div class="article-body">
+          <div class="article-meta"><span>项目拆解</span><span class="dot"></span><span>2026-11-18</span><span class="dot"></span><span>阅读 4.2k</span></div>
+          <h3>xguatv 核心模块如何拆分：一次适度的重构复盘</h3>
+          <p>记录一个中型项目在引入 xguatv 后如何重新划分职责边界，以及拆分过程中被放弃的三套方案。</p>
+          <div class="article-actions">
+            <button class="act-btn like-btn" type="button" data-count="86" aria-label="点赞这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span class="like-count">86</span>
+            </button>
+            <button class="act-btn save-btn" type="button" aria-label="收藏这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              <span class="save-label">收藏</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-cat="deploy" data-tags="部署 运维 容器 流水线 xguatv">
+        <div class="article-thumb">
+          <img src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=800&q=70" alt="使用容器与流水线部署 xguatv 服务的运维实践场景" loading="lazy" width="800" height="500">
+        </div>
+        <div class="article-body">
+          <div class="article-meta"><span>部署运维</span><span class="dot"></span><span>2026-11-05</span><span class="dot"></span><span>阅读 3.6k</span></div>
+          <h3>把 xguatv 服务部署进小团队可控的流水线</h3>
+          <p>从本地脚本到容器化交付的过渡路径，说明为什么不必一开始就上全套复杂编排。</p>
+          <div class="article-actions">
+            <button class="act-btn like-btn" type="button" data-count="64" aria-label="点赞这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span class="like-count">64</span>
+            </button>
+            <button class="act-btn save-btn" type="button" aria-label="收藏这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              <span class="save-label">收藏</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-cat="perf" data-tags="性能 优化 缓存 压测 xguatv">
+        <div class="article-thumb">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="xguatv 接口性能优化前后的压测数据对比图表" loading="lazy" width="800" height="500">
+        </div>
+        <div class="article-body">
+          <div class="article-meta"><span>性能优化</span><span class="dot"></span><span>2026-10-22</span><span class="dot"></span><span>阅读 5.1k</span></div>
+          <h3>一次接口响应从 780ms 降到 140ms 的调优过程</h3>
+          <p>不依赖猜测，用分层埋点定位瓶颈：数据库访问、序列化开销与缓存策略三处改进的完整记录。</p>
+          <div class="article-actions">
+            <button class="act-btn like-btn" type="button" data-count="132" aria-label="点赞这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span class="like-count">132</span>
+            </button>
+            <button class="act-btn save-btn" type="button" aria-label="收藏这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              <span class="save-label">收藏</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-cat="safe" data-tags="安全 权限 审计 规范 xguatv">
+        <div class="article-thumb">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="xguatv 服务权限划分与安全审计配置界面" loading="lazy" width="800" height="500">
+        </div>
+        <div class="article-body">
+          <div class="article-meta"><span>安全实践</span><span class="dot"></span><span>2026-10-09</span><span class="dot"></span><span>阅读 2.9k</span></div>
+          <h3>xguatv 接入后的权限最小化配置清单</h3>
+          <p>整理一份可直接对照的检查表，覆盖账号体系、接口鉴权与日志留痕三部分，适合上线前走查。</p>
+          <div class="article-actions">
+            <button class="act-btn like-btn" type="button" data-count="71" aria-label="点赞这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span class="like-count">71</span>
+            </button>
+            <button class="act-btn save-btn" type="button" aria-label="收藏这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              <span class="save-label">收藏</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-cat="project" data-tags="xguatv 案例 迁移 实践 团队">
+        <div class="article-thumb">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=70" alt="团队协作把旧系统迁移到 xguatv 架构的讨论现场" loading="lazy" width="800" height="500">
+        </div>
+        <div class="article-body">
+          <div class="article-meta"><span>项目拆解</span><span class="dot"></span><span>2026-09-27</span><span class="dot"></span><span>阅读 3.3k</span></div>
+          <h3>旧系统迁移到 xguatv 架构的三个月时间线</h3>
+          <p>从灰度切入到流量全量切换，记录每个阶段的风险点、回滚预案与团队协作方式。</p>
+          <div class="article-actions">
+            <button class="act-btn like-btn" type="button" data-count="95" aria-label="点赞这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span class="like-count">95</span>
+            </button>
+            <button class="act-btn save-btn" type="button" aria-label="收藏这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              <span class="save-label">收藏</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-cat="deploy" data-tags="部署 监控 告警 可观测 xguatv">
+        <div class="article-thumb">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70" alt="xguatv 服务运行监控面板与告警指标展示" loading="lazy" width="800" height="500">
+        </div>
+        <div class="article-body">
+          <div class="article-meta"><span>部署运维</span><span class="dot"></span><span>2026-09-12</span><span class="dot"></span><span>阅读 2.6k</span></div>
+          <h3>为 xguatv 服务补齐可观测性的最小方案</h3>
+          <p>只保留真正会被用到的指标与告警，避免监控面板变成没人看的装饰，附告警阈值设置思路。</p>
+          <div class="article-actions">
+            <button class="act-btn like-btn" type="button" data-count="58" aria-label="点赞这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span class="like-count">58</span>
+            </button>
+            <button class="act-btn save-btn" type="button" aria-label="收藏这篇文章">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              <span class="save-label">收藏</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="result-note hidden" id="emptyNote">没有找到匹配的文章，试试更短的关键词，或切换到「全部」分类。</p>
+  </section>
+
+  <section class="section alt" id="timeline" aria-labelledby="timeline-title">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="section-tag">成长轨迹</span>
+        <h2 id="timeline-title">黑科社区xguatv 的一年探索</h2>
+        <p>社区并非一次性搭建完成，而是在一次次成员反馈里缓慢成形。以下是几个关键节点的记录。</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <time datetime="2026-02-14">2026 年 2 月</time>
+          <h3>从一份共享文档开始</h3>
+          <p>最初只是几位工程师整理 xguatv 环境搭建的笔记，后来发现反复被同事索要，于是决定公开维护，并加上版本与日期标注。</p>
+        </div>
+        <div class="timeline-item">
+          <time datetime="2026-05-20">2026 年 5 月</time>
+          <h3>引入投稿审阅机制</h3>
+          <p>随着投稿数量上升，社区开始实施双人走查，重点验证复现条件与边界说明。这一机制让文章的平均完成度有了明显提升。</p>
+        </div>
+        <div class="timeline-item">
+          <time datetime="2026-08-08">2026 年 8 月</time>
+          <h3>开设每周线上答疑</h3>
+          <p>固定时段让提问与回答更集中，许多零散问题被整理成常见问题条目，反过来降低了新成员的入门门槛。</p>
+        </div>
+        <div class="timeline-item">
+          <time datetime="2026-11-02">2026 年 11 月</time>
+          <h3>知识索引启动维护</h3>
+          <p>社区开始为旧文章补充「是否仍然适用」的说明，并标注迁移建议，让历史内容继续发挥参考价值。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <span class="section-tag">常见问题</span>
+      <h2 id="faq-title">关于黑科社区xguatv 的常见疑问</h2>
+      <p>如果你准备加入或投稿，这几个问题的答案可能对你有帮助。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>加入黑科社区xguatv 需要什么条件？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>没有硬性门槛。我们更看重你是否愿意记录真实实践。新成员可以先浏览实战精选，从一条问题或一次评论开始参与，再考虑投稿或加入主题小组。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>投稿的文章会被修改吗？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>审阅者会提出可复现性与边界说明方面的建议，但不会替作者重写观点。修改由作者确认后进行，最终署名与内容责任都归作者所有。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>xguatv 相关内容会不会过时太快？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>任何技术内容都有时效性。社区的应对办法有三：文章标注环境版本、定期回看旧文、在必要时补充迁移提示。这样即使方案被替代，读者也能判断历史内容的参考价值。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>社区是否接受商业合作内容？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>涉及商业利益的内容必须明确标注来源与立场，且不得伪装成中立评测。社区保留拒绝发布不符合基础质量要求的合作稿的权利。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>如何参与每周线上答疑？</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>答疑时段固定在每周四晚，成员可在社区公告中查看当期主题与提问入口。没有时间参加的人也可以事后查看整理后的问答记录。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="join" aria-labelledby="join-title">
+    <div class="cta">
+      <h2 id="join-title">现在加入黑科社区xguatv</h2>
+      <p>无论你正在搭建第一个 xguatv 环境，还是准备把一套方案推向生产，这里都有愿意认真讨论的人。留下一段自我介绍，我们会在两个工作日内回复。</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="button" id="joinBtn">申请加入社区</button>
+        <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">黑科社区xguatv</div>
+        <p>由工程师共同维护的技术交流社区，专注 xguatv 项目实践、工具链评测与工程化方法分享，坚持可复现、有边界、能讨论的内容标准。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">社区简介</a></li>
+          <li><a href="#values">核心能力</a></li>
+          <li><a href="#articles">实战精选</a></li>
+          <li><a href="#timeline">成长轨迹</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容方向</h4>
+        <ul>
+          <li><a href="#articles">xguatv 项目拆解</a></li>
+          <li><a href="#articles">部署与运维实践</a></li>
+          <li><a href="#articles">性能调优记录</a></li>
+          <li><a href="#articles">安全配置清单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与社区</h4>
+        <ul>
+          <li><a href="#join">申请加入</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#faq">投稿说明</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 黑科社区xguatv 技术交流社区</span>
+      <span>内容仅供技术学习与交流参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "黑科社区xguatv",
+  "alternateName": "黑科社区",
+  "url": "https://www.heikeshequ.example/",
+  "description": "黑科社区xguatv是面向开发者的技术交流社区，提供xguatv项目拆解、开源工具评测、实战教程与经验分享。",
+  "foundingDate": "2026-02-14",
+  "sameAs": ["https://www.heikeshequ.example/xguatv"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "黑科社区xguatv",
+  "url": "https://www.heikeshequ.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.heikeshequ.example/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "加入黑科社区xguatv 需要什么条件？",
+      "acceptedAnswer": {"@type": "Answer", "text": "没有硬性门槛，更看重是否愿意记录真实实践，可以先从浏览文章与参与讨论开始。"}
+    },
+    {
+      "@type": "Question",
+      "name": "投稿的文章会被修改吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "审阅者会提出可复现性与边界说明建议，修改由作者确认后进行，署名与内容责任归作者。"}
+    },
+    {
+      "@type": "Question",
+      "name": "xguatv 相关内容会不会过时太快？",
+      "acceptedAnswer": {"@type": "Answer", "text": "社区通过标注环境版本、定期回看旧文与补充迁移提示来应对内容时效性问题。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ---------- Scroll spy ---------- */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navLinks.forEach(function(a){
+      var match = current && a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', !!match);
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Filter + Search ---------- */
+  var grid = document.getElementById('articleGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.article-card'));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var countNum = document.getElementById('countNum');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = activeFilter === 'all' || card.dataset.cat === activeFilter;
+      var text = (card.textContent + ' ' + (card.dataset.tags || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    countNum.textContent = visible;
+    emptyNote.classList.toggle('hidden', visible !== 0);
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      activeFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按「' + (searchInput.value.trim() || '全部') + '」筛选');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* ---------- Like & Save ---------- */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('.like-count');
+      var base = parseInt(likeBtn.dataset.count, 10);
+      var liked = likeBtn.classList.toggle('liked');
+      countEl.textContent = liked ? base + 1 : base;
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var label = saveBtn.querySelector('.save-label');
+      var saved = saveBtn.classList.toggle('saved');
+      label.textContent = saved ? '已收藏' : '收藏';
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入你的收藏夹' : '已取消收藏');
+    }
+  });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- Join / Copy ---------- */
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    showToast('申请已记录，我们会在两个工作日内联系你');
+  });
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制');
+    }
+  });
+})();
+</script>
+</body>
+</html>
