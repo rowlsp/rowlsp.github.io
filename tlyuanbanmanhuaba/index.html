@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tl原版漫画_日文原版漫画收藏指南_原版漫画购买与阅读</title>
+<meta name="description" content="tl原版漫画品牌官网，提供日文原版漫画收藏指南、原版漫画购买与阅读建议、版本鉴别与作者专题资讯，帮助读者系统了解tl原版漫画。">
+<meta name="keywords" content="tl原版漫画,日文原版漫画,原版漫画收藏,原版漫画购买,原版漫画阅读">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="tl原版漫画_日文原版漫画收藏指南_原版漫画购买与阅读">
+<meta property="og:description" content="tl原版漫画品牌官网，提供日文原版漫画收藏指南、购买与阅读建议、版本鉴别与作者专题资讯。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#1c2233;
+  --ink-soft:#4a5468;
+  --paper:#f4f6fb;
+  --card:#ffffff;
+  --brand:#2f6bff;
+  --brand-deep:#1b3fa8;
+  --accent:#ff5d73;
+  --accent-soft:#ffe9ed;
+  --gold:#f2b34b;
+  --line:#dfe4f0;
+  --shadow:0 10px 30px rgba(28,34,51,.09);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1180px,92%);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.logo .dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.35rem}
+.nav a{
+  padding:.45rem .72rem;border-radius:9px;font-size:.94rem;color:var(--ink-soft);
+  font-weight:600;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#eaf0ff;color:var(--brand-deep);outline:none}
+.nav a.active{background:var(--brand);color:#fff}
+.menu-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.42rem .62rem;font-size:1.05rem;color:var(--ink);
+}
+.search-box{
+  display:flex;align-items:center;gap:.3rem;background:#eef2fb;border-radius:10px;
+  padding:.32rem .6rem;border:1px solid transparent;transition:border .2s;
+}
+.search-box:focus-within{border-color:var(--brand)}
+.search-box input{
+  border:none;background:transparent;outline:none;font-size:.9rem;width:8.5rem;color:var(--ink);
+}
+.search-box button{border:none;background:transparent;color:var(--brand-deep);font-size:.9rem}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#152a6e 0%,#2f6bff 55%,#6f8dff 100%);
+  color:#fff;padding:4.2rem 0 3.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:52vw;height:52vw;
+  background:radial-gradient(circle at 30% 30%,rgba(255,93,115,.5),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.85rem,4.2vw,3rem);line-height:1.28;margin:.2rem 0 1rem;letter-spacing:.5px}
+.hero p{font-size:clamp(.98rem,1.5vw,1.1rem);color:#e2e9ff;margin:0 0 1.6rem;max-width:34rem}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;font-weight:700;
+  background:rgba(255,255,255,.16);padding:.3rem .8rem;border-radius:99px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:11px;padding:.7rem 1.3rem;
+  font-weight:700;font-size:.94rem;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.btn-primary{background:#fff;color:var(--brand-deep);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.btn-primary:hover{box-shadow:0 12px 28px rgba(0,0,0,.24)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-figure{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);
+  border-radius:20px;overflow:hidden;box-shadow:0 24px 48px rgba(10,20,60,.4);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{
+  font-size:.84rem;color:#d9e2ff;padding:.65rem .9rem;margin:0;
+  background:rgba(10,20,60,.35);
+}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.8rem}
+.hero-stats div{min-width:6rem}
+.hero-stats strong{display:block;font-size:1.5rem;line-height:1.2}
+.hero-stats span{font-size:.82rem;color:#cfdaff}
+
+/* Sections */
+section{padding:3.6rem 0}
+.home-section{padding-top:2.6rem}
+.section-head{margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:.3rem 0 .5rem;letter-spacing:.3px}
+.section-head p{color:var(--ink-soft);max-width:44rem;margin:0}
+.tagline{color:var(--brand);font-weight:800;font-size:.8rem;letter-spacing:2px}
+.alt-bg{background:#ffffff}
+
+/* Cards grid */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(28,34,51,.15);border-color:#c6d2f5}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin:.1rem 0 .5rem;font-size:1.08rem;line-height:1.45}
+.card-body p{margin:0 0 .9rem;font-size:.92rem;color:var(--ink-soft);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.tag{
+  font-size:.74rem;font-weight:700;padding:.16rem .55rem;border-radius:99px;
+  background:#eef2fb;color:var(--brand-deep);
+}
+.card-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;font-weight:700;
+  border:1px solid var(--line);background:#fff;border-radius:99px;padding:.32rem .75rem;color:var(--ink-soft);
+  transition:background .18s,color .18s,border-color .18s,transform .12s;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act-btn:focus-visible{outline:3px solid #b9caff;outline-offset:2px}
+.act-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c0394f}
+.act-btn.saved{background:#eaf6ee;border-color:#2fa86a;color:#1e7a4c}
+.act-btn.pop{transform:scale(1.08)}
+
+/* Filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;
+  box-shadow:var(--shadow);
+}
+.filter-bar input{
+  flex:1 1 12rem;min-width:9rem;border:1px solid var(--line);border-radius:10px;
+  padding:.5rem .8rem;font-size:.92rem;outline:none;background:#fbfcff;
+}
+.filter-bar input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #dde6ff}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:99px;padding:.36rem .85rem;
+  font-size:.85rem;font-weight:700;color:var(--ink-soft);transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:3px solid #b9caff;outline-offset:2px}
+.result-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem}
+
+/* Article list */
+.article-row{
+  display:grid;grid-template-columns:7.5rem 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.85rem;transition:box-shadow .2s,border-color .2s;
+}
+.article-row:hover{box-shadow:0 12px 26px rgba(28,34,51,.12);border-color:#c6d2f5}
+.article-row img{width:100%;height:100%;min-height:5.6rem;object-fit:cover;border-radius:10px}
+.article-row h3{margin:0 0 .35rem;font-size:1.02rem}
+.article-row p{margin:0 0 .5rem;font-size:.9rem;color:var(--ink-soft)}
+.article-meta{font-size:.78rem;color:#7c879e}
+
+/* Split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+.split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.split figure img{aspect-ratio:5/4;object-fit:cover}
+.checks{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.checks li{position:relative;padding-left:1.7rem;font-size:.94rem;color:var(--ink-soft)}
+.checks li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:#e8f0ff;color:var(--brand-deep);font-size:.78rem;display:grid;place-items:center;font-weight:800;
+}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.1rem;
+  position:relative;box-shadow:var(--shadow);transition:transform .2s;
+}
+.step:hover{transform:translateY(-3px)}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-size:1.5rem;font-weight:800;color:#cdd8f6;display:block;margin-bottom:.3rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";font-size:1.15rem;color:var(--brand);transition:transform .2s}
+.faq-item[open-style] .faq-q::after,.faq-q[aria-expanded="true"]::after{transform:rotate(45deg)}
+.faq-q:focus-visible{outline:3px solid #b9caff;outline-offset:-3px}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.92rem}
+.faq-a.show{display:block}
+
+/* Comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.3rem;box-shadow:var(--shadow)}
+.comment-list{display:grid;gap:.9rem;margin:.9rem 0 0;padding:0;list-style:none}
+.comment-list li{background:#f7f9ff;border-radius:12px;padding:.8rem .95rem;font-size:.9rem}
+.comment-list strong{color:var(--brand-deep);display:block;font-size:.86rem;margin-bottom:.2rem}
+.comment-form{display:flex;flex-direction:column;gap:.7rem;margin-top:1rem}
+.comment-form input,.comment-form textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-size:.92rem;outline:none;background:#fbfcff;font-family:inherit;resize:vertical;
+}
+.comment-form input:focus,.comment-form textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #dde6ff}
+.hidden{display:none !important}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#1c2233;color:#fff;padding:.68rem 1.15rem;border-radius:99px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(18,24,40,.6);display:grid;place-items:center;padding:1.2rem;
+  z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;max-width:32rem;width:100%;padding:1.5rem 1.5rem 1.3rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateY(10px);transition:transform .25s;
+  max-height:86vh;overflow:auto;
+}
+.modal-backdrop.show .modal{transform:translateY(0)}
+.modal h3{margin:.1rem 0 .6rem;font-size:1.15rem}
+.modal p{font-size:.92rem;color:var(--ink-soft)}
+.modal-close{
+  float:right;border:none;background:#eef2fb;border-radius:50%;width:2rem;height:2rem;
+  font-size:1rem;color:var(--ink-soft);
+}
+.modal-close:hover{background:#dde6ff;color:var(--brand-deep)}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;box-shadow:0 10px 24px rgba(47,107,255,.45);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:120;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+/* Footer */
+.site-footer{background:#141b2e;color:#c3cce4;padding:3rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.site-footer p,.site-footer li{font-size:.88rem;color:#a9b4cf}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8d99b6;
+}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:block;margin-left:auto}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem .9rem 1rem;gap:.2rem;
+    box-shadow:0 18px 30px rgba(20,27,46,.12);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem}
+  .search-box{width:100%}
+  .search-box input{width:100%}
+  .header-inner{flex-wrap:wrap}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .article-row{grid-template-columns:1fr}
+  .article-row img{height:9rem;min-height:0}
+  .split{grid-template-columns:1fr}
+  .hero{padding:2.8rem 0 2.4rem}
+  .hero-stats{gap:1.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .filter-bar{padding:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="tl原版漫画 首页"><span class="dot" aria-hidden="true"></span>tl原版漫画</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#bookshelf">藏书陈设</a>
+      <a href="#guide">阅读指南</a>
+      <a href="#news">近期资讯</a>
+      <a href="#topics">专题专栏</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">联系与投稿</a>
+    </nav>
+    <div class="search-box">
+      <input type="search" id="siteSearch" placeholder="搜索原版漫画…" aria-label="搜索原版漫画相关内容">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">日文原版漫画 · 版本收藏 · 阅读研究</span>
+        <h1 id="heroTitle">tl原版漫画，把日文原版漫画的纸质温度留进书架</h1>
+        <p>tl原版漫画专注日文原版漫画的收藏与阅读研究：从版本鉴别、装帧工艺到连载刊物与单行本的选择，为读者整理清晰可查的原版漫画知识线索，让每一次收藏都有据可依。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#bookshelf">查看藏书陈设</a>
+          <a class="btn btn-ghost" href="#guide">阅读指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>320+</strong><span>收录原版版本</span></div>
+          <div><strong>18 年</strong><span>专注收藏整理</span></div>
+          <div><strong>96%</strong><span>读者版本满意度</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=70" alt="书架上排列整齐的日文原版漫画单行本与阅读笔记" loading="eager">
+        <figcaption>tl原版漫画的藏书陈设：单行本、连载刊物与阅读笔记分区摆放，便于核对出版信息与版本批次。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bookshelf" class="home-section" aria-labelledby="bookshelfTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">BOOKSHELF</span>
+        <h2 id="bookshelfTitle">tl原版漫画藏书陈设</h2>
+        <p>每一部原版漫画都值得被认真对待。我们按版本、装帧与阅读场景整理藏书卡片，支持标签筛选与关键词检索，方便你在收藏前把出版信息看得更清楚。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="藏书筛选">
+        <input type="search" id="filterInput" placeholder="输入书名、作者或出版社筛选…" aria-label="输入关键词筛选藏书">
+        <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="少年向" aria-pressed="false">少年向</button>
+        <button class="chip" data-tag="少女向" aria-pressed="false">少女向</button>
+        <button class="chip" data-tag="青年向" aria-pressed="false">青年向</button>
+        <button class="chip" data-tag="合集" aria-pressed="false">合集</button>
+      </div>
+      <p class="result-note" id="resultNote" role="status">共显示 6 部作品</p>
+
+      <div class="grid grid-3" id="bookGrid">
+        <article class="card" data-tags="少年向 合集">
+          <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=800&q=70" alt="少年向日文原版漫画合集的封面与书脊细节" loading="lazy">
+          <div class="card-body">
+            <div class="tags"><span class="tag">少年向</span><span class="tag">合集</span></div>
+            <h3>星轨讲义：少年向原版漫画合集</h3>
+            <p>以三年连载为脉络的少年向原版漫画合集，收录初版封面、角色设定页与卷尾附记，适合系统了解连载期的画风变化。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="128">♡ 128</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="少女向">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=70" alt="少女向日文原版漫画单行本粉彩系封面特写" loading="lazy">
+          <div class="card-body">
+            <div class="tags"><span class="tag">少女向</span><span class="tag">单行本</span></div>
+            <h3>花信通信：少女向原版单行本</h3>
+            <p>偏低饱和粉彩印刷的少女向原版单行本，重点介绍纸张克重与网点呈现差异，帮助判断不同印次的色彩表现。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="96">♡ 96</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="青年向">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="青年向日文原版漫画的暗色系封面与书桌阅读场景" loading="lazy">
+          <div class="card-body">
+            <div class="tags"><span class="tag">青年向</span><span class="tag">精装</span></div>
+            <h3>夜行档案：青年向硬壳原版</h3>
+            <p>硬壳装帧的青年向原版漫画，内附作者创作年表与短篇收录说明，适合作为版本研究与书脊保存的参考样本。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="154">♡ 154</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="青年向 合集">
+          <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=800&q=70" alt="青年向日文原版漫画盒装合集的封面排列展示" loading="lazy">
+          <div class="card-body">
+            <div class="tags"><span class="tag">青年向</span><span class="tag">盒装</span></div>
+            <h3>长街灯影：盒装原版合集</h3>
+            <p>盒装形态的青年向原版合集，整理外盒印刷批次与内册收录顺序，并附有开盒检查要点与存放建议。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="87">♡ 87</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="少女向 合集">
+          <img src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=800&q=70" alt="少女向日文原版漫画短篇集的书页翻阅细节" loading="lazy">
+          <div class="card-body">
+            <div class="tags"><span class="tag">少女向</span><span class="tag">短篇</span></div>
+            <h3>午后短歌：少女向短篇原版</h3>
+            <p>收录多篇短篇的少女向原版漫画，侧重介绍册内彩页与黑白页的印刷衔接，方便读者比对不同卷次的用色倾向。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="73">♡ 73</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="少年向">
+          <img src="https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?auto=format&fit=crop&w=800&q=70" alt="少年向日文原版漫画连载刊物叠放与书签" loading="lazy">
+          <div class="card-body">
+            <div class="tags"><span class="tag">少年向</span><span class="tag">连载刊物</span></div>
+            <h3>铁弦物语：连载刊物原版</h3>
+            <p>以连载刊物形态保留的少年向原版漫画，记录连载顺序与单行本回目对应关系，是了解原版漫画出版节奏的材料。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="115">♡ 115</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="alt-bg" aria-labelledby="guideTitle">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="tagline">READING GUIDE</span>
+          <h2 id="guideTitle">原版漫画阅读指南：从版本识别到书架维护</h2>
+          <p>tl原版漫画把复杂的版本信息拆成可执行的阅读步骤。无论你是第一次接触日文原版漫画，还是已有多年收藏经历，都可以沿着下面的路径建立自己的判断标准。</p>
+          <ul class="checks">
+            <li>先确认出版方与刊行年份，再看印次与装帧差异，避免把再版当成初版。</li>
+            <li>比对书脊编号与版权页信息，确认同一部作品的册数是否完整。</li>
+            <li>记录纸张类型与彩页分布，便于比较不同批次的实际观感。</li>
+            <li>按开本尺寸分区存放，减少挤压变形，保证翻阅体验稳定。</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:1.4rem">
+            <a class="btn btn-primary" href="#topics">查看专题专栏</a>
+            <a class="btn btn-ghost" href="#faq" style="background:#eef2fb;color:var(--brand-deep);border-color:var(--line)">常见问答</a>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=70" alt="读者翻阅日文原版漫画并做版本记录的阅读场景" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="stepsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">FOUR STEPS</span>
+        <h2 id="stepsTitle">四步建立你的原版漫画收藏体系</h2>
+        <p>收藏不是堆叠，而是建立可回看的秩序。下面四个步骤覆盖挑选、核对、存放与维护，适用于大多数日文原版漫画的日常管理。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>挑选目标版本</h3>
+          <p>明确想收藏的是连载刊物、单行本还是盒装合集，先锁定版本形态，再判断是否值得入手。</p>
+        </article>
+        <article class="step">
+          <h3>核对出版信息</h3>
+          <p>比对版权页、书脊编号与附记内容，确认出版方、册数区间与印次，形成完整记录。</p>
+        </article>
+        <article class="step">
+          <h3>建立存放分区</h3>
+          <p>按开本与装帧分区，硬壳与软精装分开摆放，避免长期受压导致书脊变形。</p>
+        </article>
+        <article class="step">
+          <h3>定期维护翻阅</h3>
+          <p>记录翻阅与存放状态，关注受潮与挤压风险，让原版漫画长期保持良好品相。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">NEWS &amp; NOTES</span>
+        <h2 id="newsTitle">近期原版漫画资讯与观察笔记</h2>
+        <p>这里汇总与日文原版漫画相关的版本动向、装帧讨论与阅读方法更新，内容按时间倒序整理，方便快速浏览。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="article-row">
+          <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=500&q=70" alt="书桌上摊开的日文原版漫画与批注便签" loading="lazy">
+          <div>
+            <h3>印次差异记录：彩页衔接为何值得留意</h3>
+            <p>不同印次在彩页与黑白页衔接处的处理并不完全相同。本文整理常见观察方式，帮助读者在翻阅时快速判断印刷特征。</p>
+            <div class="article-meta">2026 年 11 月 28 日 · 版本观察</div>
+          </div>
+        </article>
+        <article class="article-row">
+          <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=500&q=70" alt="依靠书架摆放的日文原版漫画书脊与小标签" loading="lazy">
+          <div>
+            <h3>书架收纳实测：硬壳与软精装的分区策略</h3>
+            <p>针对硬壳原版漫画较难压缩的特点，我们对比了竖放与平放两种方式，并给出兼顾查找效率的摆放方案。</p>
+            <div class="article-meta">2026 年 11 月 19 日 · 收纳方法</div>
+          </div>
+        </article>
+        <article class="article-row">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=500&q=70" alt="图书馆书架上排列的原版漫画与教学参考书" loading="lazy">
+          <div>
+            <h3>连载刊物与单行本的阅读顺序怎么安排</h3>
+            <p>连载刊物保留连载节奏，单行本则整理为完整卷次。两种形态交替阅读时，如何避免回目错乱，本文给出实用建议。</p>
+            <div class="article-meta">2026 年 11 月 07 日 · 阅读方法</div>
+          </div>
+        </article>
+        <article class="article-row">
+          <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=500&q=70" alt="日文原版漫画盒装合集的外盒与内册展示" loading="lazy">
+          <div>
+            <h3>盒装合集开盒检查清单：从外盒到内册</h3>
+            <p>盒装原版漫画在运输后容易出现边角磨损。本文列出开盒时值得逐项确认的位置，减少后续存放中的隐患。</p>
+            <div class="article-meta">2026 年 10 月 26 日 · 收藏维护</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" aria-labelledby="topicsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">TOPIC COLUMNS</span>
+        <h2 id="topicsTitle">原版漫画专题专栏</h2>
+        <p>专题以作者脉络、装帧工艺与阅读场景为线索，把零散的版本信息串成可以连续阅读的内容。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?auto=format&fit=crop&w=800&q=70" alt="作者手绘草稿与日文原版漫画书稿并置的桌面" loading="lazy">
+          <div class="card-body">
+            <h3>作者脉络</h3>
+            <p>沿作者创作时间线整理作品跨度、连载平台与单行本出版节奏，帮助理解画风与叙事方式的变化。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="64">♡ 64</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?auto=format&fit=crop&w=800&q=70" alt="原版漫画装帧材质与纸张纹理特写" loading="lazy">
+          <div class="card-body">
+            <h3>装帧工艺</h3>
+            <p>从纸张克重、封面覆膜到书脊胶装方式，拆解原版漫画的印制细节，为版本比对提供可靠的观察角度。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="52">♡ 52</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=70" alt="窗边阅读日文原版漫画的安静场景" loading="lazy">
+          <div class="card-body">
+            <h3>阅读场景</h3>
+            <p>讨论光线、桌面尺度与翻阅姿势对阅读体验的影响，让原版漫画的阅读更舒适，也更便于长期保存。</p>
+            <div class="card-actions">
+              <button class="act-btn like" type="button" data-n="45">♡ 45</button>
+              <button class="act-btn save" type="button">☆ 收藏</button>
+              <button class="act-btn copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" aria-labelledby="commentTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">READERS' VOICE</span>
+        <h2 id="commentTitle">读者留言与版本讨论</h2>
+        <p>欢迎分享你的原版漫画收藏心得。留言区用于交流版本信息、装帧观察与阅读体验，我们会定期整理有价值的讨论。</p>
+      </div>
+      <div class="comment-box">
+        <button class="btn btn-ghost" id="toggleComment" type="button" style="background:#eef2fb;color:var(--brand-deep);border-color:var(--line)">展开读者留言</button>
+        <div id="commentPanel" class="hidden">
+          <ul class="comment-list">
+            <li><strong>林野</strong>按书脊编号分区之后，找册子快了很多，硬壳原版漫画确实需要单独一层。</li>
+            <li><strong>小满</strong>彩页与黑白页的衔接差异很有意思，带着清单去比对，效率高不少。</li>
+            <li><strong>阿澄</strong>连载刊物和单行本交替看的时候容易记混回目，专栏里的顺序建议很实用。</li>
+          </ul>
+          <form class="comment-form" id="commentForm">
+            <input type="text" id="commentName" placeholder="你的昵称" aria-label="昵称" required>
+            <textarea id="commentText" rows="3" placeholder="分享你的原版漫画阅读或收藏心得…" aria-label="留言内容" required></textarea>
+            <div><button class="btn btn-primary" type="submit" style="background:var(--brand);color:#fff">发表留言</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">FAQ</span>
+        <h2 id="faqTitle">tl原版漫画常见问题</h2>
+        <p>关于日文原版漫画的版本、保存与阅读，读者提问最多的几个问题整理如下。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">原版漫画的初版与再版如何区分？</button>
+          <div class="faq-a">通常可以先看版权页的发行年份与印次标注，再结合封面设计、书脊编号与卷尾附记做交叉核对。同一部作品在再版时可能调整用纸或彩页安排，因此不要只看封面判断。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">硬壳原版漫画应该竖放还是平放？</button>
+          <div class="faq-a">多数情况下建议按开本分区竖放，并使用书挡固定，避免长期倾斜。若书架层高不足，可让硬壳册数较少的作品平放，但不要在有重压的位置长期堆叠。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">连载刊物和单行本的内容完全一样吗？</button>
+          <div class="faq-a">两者在连载节奏、页序与部分附记上通常存在差异。单行本会整理卷次并调整部分排版，连载刊物则保留当时的连载形态，适合用来核对出版时间线。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">原版漫画受潮后有什么处理建议？</button>
+          <div class="faq-a">先停止继续密封，放在通风干燥处自然回潮，不要用热源直接烘干。若出现明显粘连或霉点，建议单独隔离存放，并记录受影响册数，避免影响相邻书册。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断盒装合集是否完整？</button>
+          <div class="faq-a">核对内册数量、书脊编号连续性与外盒内衬是否有专门卡位，再检查是否有缺册说明或补印单据。完整的盒装通常会保留统一的盒面信息与册数标注。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt-bg" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">CONTACT</span>
+        <h2 id="contactTitle">联系、投稿与专题合作</h2>
+        <p>如果你有版本观察记录、装帧工艺笔记或阅读场景分享，欢迎通过下方入口联系我们。我们会在收到后整理归档，并选取合适的内容纳入专题。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card" style="padding:1.4rem">
+          <h3 style="margin-top:0">读者来信</h3>
+          <p>发送你的版本疑问或收藏建议，我们会挑选共性问题在常见问答中集中回复。</p>
+          <div class="card-actions">
+            <button class="act-btn" type="button" data-copy="tl原版漫画">复制邮箱</button>
+            <button class="act-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="padding:1.4rem">
+          <h3 style="margin-top:0">投稿入口</h3>
+          <p>分享你的原版漫画阅读笔记，字数与格式不限，注明确切的版本信息会有更高收录机会。</p>
+          <div class="card-actions">
+            <button class="act-btn" id="submitOpen" type="button">打开投稿入口</button>
+            <button class="act-btn copy" type="button">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" aria-label="页脚">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>tl原版漫画</h4>
+        <p>专注日文原版漫画的版本收藏、装帧观察与阅读研究，为读者提供清晰可信的原版漫画知识线索。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#bookshelf">藏书陈设</a></li>
+          <li><a href="#guide">阅读指南</a></li>
+          <li><a href="#news">近期资讯</a></li>
+          <li><a href="#topics">专题专栏</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门标签</h4>
+        <ul>
+          <li><a href="#bookshelf">日文原版漫画</a></li>
+          <li><a href="#bookshelf">原版漫画收藏</a></li>
+          <li><a href="#guide">原版漫画购买</a></li>
+          <li><a href="#news">原版漫画阅读</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助我们</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">读者来信</a></li>
+          <li><a href="#contact">投稿入口</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 tl原版漫画 · 保留所有权利</span>
+      <span>内容更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部" type="button">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>欢迎投稿与 tl原版漫画 相关的版本观察、装帧笔记或阅读场景分享。请注明作品名称、出版方与刊行年份，并附上你希望讨论的版本问题，我们会整理后联系确认。</p>
+    <form id="submitForm" class="comment-form">
+      <input type="text" placeholder="你的昵称" aria-label="投稿昵称" required>
+      <input type="text" placeholder="作品或专题名称" aria-label="投稿主题" required>
+      <textarea rows="3" placeholder="简要描述你的投稿内容与版本信息…" aria-label="投稿内容" required></textarea>
+      <div><button class="btn btn-primary" type="submit" style="background:var(--brand);color:#fff">提交投稿</button></div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"tl原版漫画",
+  "url":"https://www.example.com/",
+  "description":"tl原版漫画品牌官网，提供日文原版漫画收藏指南、购买与阅读建议、版本鉴别与作者专题资讯。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"tl原版漫画",
+    "description":"专注日文原版漫画版本收藏与阅读研究的品牌"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* 卡片过滤 + 标签筛选 */
+  var filterInput = document.getElementById('filterInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#bookGrid .card'));
+  var resultNote = document.getElementById('resultNote');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = filterInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var tags = (card.getAttribute('data-tags') || '');
+      var matchText = !q || text.indexOf(q) !== -1;
+      var matchTag = activeTag === '全部' || tags.indexOf(activeTag) !== -1;
+      var ok = matchText && matchTag;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    resultNote.textContent = visible === 0 ? '没有匹配的藏书，请调整关键词或标签' : '共显示 ' + visible + ' 部作品';
+  }
+  filterInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 全站搜索提示 */
+  var siteSearch = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSiteSearch(){
+    var q = siteSearch.value.trim();
+    if(!q){ showToast('请输入要搜索的原版漫画关键词'); return; }
+    filterInput.value = q;
+    activeTag = '全部';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-tag') === '全部' ? 'true' : 'false'); });
+    applyFilter();
+    document.getElementById('bookshelf').scrollIntoView({behavior:'smooth'});
+    showToast('已为你筛选：' + q);
+  }
+  searchBtn.addEventListener('click', doSiteSearch);
+  siteSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSiteSearch(); }
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.querySelectorAll('.act-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-n'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.textContent = (liked ? '♥ ' : '♡ ') + (liked ? base + 1 : base);
+      btn.classList.add('pop');
+      setTimeout(function(){ btn.classList.remove('pop'); }, 180);
+    });
+  });
+  document.querySelectorAll('.act-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入你的原版漫画收藏夹' : '已取消收藏');
+    });
+  });
+  document.querySelectorAll('.act-btn.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = window.location.href.split('#')[0] + '#bookshelf';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){ showToast('链接已复制到剪贴板'); })
+          .catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        showToast('当前浏览器不支持自动复制');
+      }
+    });
+  });
+  document.querySelectorAll('.act-btn[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      showToast('已复制：' + btn.getAttribute('data-copy'));
+    });
+  });
+
+  /* 评论展开与发表 */
+  var toggleComment = document.getElementById('toggleComment');
+  var commentPanel = document.getElementById('commentPanel');
+  toggleComment.addEventListener('click', function(){
+    var hidden = commentPanel.classList.toggle('hidden');
+    toggleComment.textContent = hidden ? '展开读者留言' : '收起读者留言';
+  });
+  var commentForm = document.getElementById('commentForm');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('commentName').value.trim();
+    var text = document.getElementById('commentText').value.trim();
+    if(!name || !text){ showToast('请填写昵称与留言内容'); return; }
+    var li = document.createElement('li');
+    var strong = document.createElement('strong');
+    strong.textContent = name;
+    var span = document.createElement('span');
+    span.textContent = text;
+    li.appendChild(strong); li.appendChild(span);
+    commentPanel.querySelector('.comment-list').prepend(li);
+    commentForm.reset();
+    showToast('留言已发表，感谢分享');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var answer = btn.nextElementSibling;
+      answer.classList.toggle('show', !expanded);
+    });
+  });
+
+  /* 投稿弹窗 */
+  var modalBackdrop = document.getElementById('modalBackdrop');
+  var modalClose = document.getElementById('modalClose');
+  var submitOpen = document.getElementById('submitOpen');
+  var submitForm = document.getElementById('submitForm');
+  function openModal(){ modalBackdrop.classList.add('show'); }
+  function closeModal(){ modalBackdrop.classList.remove('show'); }
+  submitOpen.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', function(e){ if(e.target === modalBackdrop) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  submitForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    submitForm.reset();
+    closeModal();
+    showToast('投稿已提交，我们会尽快整理反馈');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['top','bookshelf','guide','news','topics','faq','contact'];
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
